@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Partiels S9">
+<meta name="theme-color" content="#120A1A">
+<link rel="apple-touch-icon" sizes="512x512" href="data:image/png;base64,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">
+<title>Planning Révisions — Partiels S9</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FFF8FB; --surface:#FFFFFF; --ink:#1A0F22; --muted:#5E4A68; --dim:#9886A2; --line:#F3DCE8; --line2:#E6C4D8;
+  --navy:#120A1A; --navy2:#E6196F; --sun:#FFC53D; --sun-ink:#4A3600;
+  --ok:#2E9F63; --ok-bg:#E6F6EC; --ok-line:#9FD9B8;
+  --exam-bg:#FFF6DD; --exam-line:#F2C94C;
+  --bonus-bg:#EEF2FF; --bonus-line:#B2C0F0; --bonus-ink:#3B55B0;
+  --rev1:#2E9F63; --rev2:#B59A0C; --rev3:#D9731E; --rev4:#BF4E10; --rev5:#C93A3A;
+  --r-xl:22px; --r-lg:16px; --r-md:12px;
+  --display:'Bricolage Grotesque','Avenir Next',system-ui,sans-serif;
+  --body:'Figtree',system-ui,-apple-system,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0;}
+html{scroll-behavior:smooth;scroll-padding-top:64px;}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:15px;line-height:1.5;-webkit-text-size-adjust:100%;}
+button{font-family:inherit;}
+:focus-visible{outline:3px solid var(--navy2);outline-offset:2px;}
+
+/* ───────── HERO ───────── */
+.hero{background:radial-gradient(1200px 500px at 85% -10%,#FF2E7E 0%,transparent 60%),linear-gradient(180deg,#120A1A 0%,#2B0F3A 100%);color:#fff;padding:calc(env(safe-area-inset-top) + 1.6rem) 1.25rem 2rem;}
+.hero-in{max-width:1100px;margin:0 auto;}
+.hero-top{display:flex;gap:1.5rem;align-items:center;justify-content:space-between;flex-wrap:wrap;}
+.hero-title{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,7vw,4.2rem);line-height:.98;letter-spacing:-.03em;}
+.hero-line{margin-top:.7rem;font-size:1.02rem;color:#FFD1E6;max-width:34rem;}
+.hero-line strong{color:#fff;}
+.ring-wrap{position:relative;width:132px;height:132px;flex-shrink:0;}
+.ring-wrap svg{width:100%;height:100%;transform:rotate(-90deg);}
+.ring-bg{fill:none;stroke:rgba(255,255,255,.14);stroke-width:10;}
+.ring-fg{fill:none;stroke:var(--sun);stroke-width:10;stroke-linecap:round;transition:stroke-dasharray .6s ease;}
+.ring-txt{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;}
+.ring-pct{font-family:var(--display);font-weight:800;font-size:2.2rem;line-height:1;}
+.ring-sub{font-size:.7rem;color:#FFB3D4;margin-top:.15rem;}
+.chips{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1.3rem;}
+.chip{background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.16);border-radius:14px;padding:.55rem .9rem;min-width:0;}
+.chip b{display:block;font-family:var(--display);font-size:1.35rem;font-weight:800;line-height:1.1;}
+.chip span{font-size:.72rem;color:#FFB3D4;}
+
+.hero-grid{display:grid;grid-template-columns:1.05fr 1fr;gap:1.2rem;margin-top:1.4rem;align-items:start;}
+@media(max-width:820px){.hero-grid{grid-template-columns:1fr;}}
+.panel{background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--r-xl);padding:1rem 1rem 1.05rem;}
+.panel h2{font-family:var(--display);font-weight:600;font-size:1.15rem;letter-spacing:-.01em;margin-bottom:.15rem;}
+.panel .sub{font-size:.8rem;color:#FFB3D4;margin-bottom:.8rem;}
+
+/* panneau « aujourd'hui » */
+.tp-row{display:flex;gap:.7rem;align-items:flex-start;background:rgba(255,255,255,.95);color:var(--ink);border-radius:14px;padding:.65rem .8rem;margin-top:.5rem;cursor:pointer;position:relative;overflow:hidden;border:2.5px solid transparent;text-align:left;width:100%;}
+.tp-row::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c);}
+.tp-row.done{border-color:var(--ok);background:#F2FBF6;}
+.tp-row.nocheck{cursor:default;background:var(--exam-bg);}
+.tp-row.nocheck::before{background:var(--exam-line);}
+.tp-txt{flex:1;min-width:0;padding-left:.25rem;}
+.tp-mom{font-size:.74rem;color:var(--muted);font-weight:600;}
+.tp-lab{font-weight:700;font-size:.9rem;line-height:1.3;}
+.tp-pg{font-size:.74rem;color:var(--muted);}
+.tp-empty{color:#FFE0EE;font-size:.95rem;padding:.4rem 0;}
+.tp-go{margin-top:.8rem;background:transparent;border:1.5px solid rgba(255,255,255,.35);color:#fff;border-radius:999px;padding:.4rem .95rem;font-size:.82rem;font-weight:600;cursor:pointer;}
+.tp-go:hover{background:rgba(255,255,255,.12);}
+
+/* mosaïque */
+.mos-head{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;margin-bottom:5px;font-size:.68rem;color:#FF9EC8;text-align:center;font-weight:600;}
+.mos{display:grid;grid-template-columns:repeat(7,1fr);gap:5px;}
+.cell{position:relative;aspect-ratio:1/1.12;border-radius:11px;overflow:hidden;border:0;padding:0;cursor:pointer;background:transparent;display:flex;flex-direction:column;color:#fff;}
+.cell.empty{visibility:hidden;cursor:default;}
+.cell .seg{flex:1;position:relative;background:var(--c);opacity:.5;transition:opacity .3s;}
+@supports (background:color-mix(in srgb,red 40%,white)){.cell .seg{background:color-mix(in srgb,var(--c) 42%,#fff);opacity:1;}}
+.cell .seg+.seg{border-top:1px solid rgba(18,10,26,.6);}
+.cell .seg.done{background:var(--c);opacity:1;}
+.cell .num{position:absolute;top:3px;left:3px;font-family:var(--display);font-weight:800;font-size:.74rem;line-height:1;z-index:2;background:rgba(18,10,26,.72);color:#fff;border-radius:6px;padding:2px 5px;}
+.cell .mark{position:absolute;right:3px;bottom:2px;font-size:.78rem;z-index:2;background:rgba(18,10,26,.72);border-radius:6px;padding:0 3px;line-height:1.3;}
+.cell.off{background:repeating-linear-gradient(135deg,rgba(255,255,255,.08) 0 5px,rgba(255,255,255,.02) 5px 10px);border:1px dashed rgba(255,255,255,.22);align-items:center;justify-content:center;}
+.cell.off .num{color:#FFB3D4;background:transparent;}
+.cell.off .mark{position:static;font-size:1.05rem;margin-top:.55rem;background:none;}
+.cell.today{outline:3px solid var(--sun);outline-offset:1px;z-index:3;}
+.cell.exam .num{color:var(--sun);}
+.cell.exam::after{content:'';position:absolute;inset:0;border:2px solid var(--sun);border-radius:11px;pointer-events:none;}
+.mos-note{font-size:.72rem;color:#FF9EC8;margin-top:.6rem;display:flex;gap:1rem;flex-wrap:wrap;}
+.mos-note i{display:inline-block;width:.8rem;height:.8rem;border-radius:3px;vertical-align:-1px;margin-right:.3rem;}
+@media(prefers-reduced-motion:no-preference){
+  .mos.anim .cell:not(.empty){animation:pop .5s cubic-bezier(.2,.9,.3,1.3) backwards;animation-delay:calc(var(--i) * 22ms);}
+  @keyframes pop{from{transform:scale(.4);opacity:0;}to{transform:scale(1);opacity:1;}}
+}
+
+/* ───────── NAV ───────── */
+.nav{position:sticky;top:0;z-index:30;background:rgba(248,244,248,.88);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--line);}
+.nav-in{max-width:1100px;margin:0 auto;display:flex;gap:.45rem;overflow-x:auto;padding:.55rem 1.25rem;scrollbar-width:none;}
+.nav-in::-webkit-scrollbar{display:none;}
+.pill{flex-shrink:0;border:1.5px solid var(--line2);background:var(--surface);color:var(--ink);border-radius:999px;padding:.3rem .85rem;font-size:.82rem;font-weight:600;cursor:pointer;white-space:nowrap;}
+.pill:hover{border-color:var(--navy2);}
+.pill.hot{background:var(--navy);border-color:var(--navy2);color:#fff;}
+.pill.hot::before{content:'';display:inline-block;width:.5rem;height:.5rem;border-radius:50%;background:var(--navy2);margin-right:.4rem;vertical-align:.05em;}
+
+main{max-width:1100px;margin:0 auto;padding:1.5rem 1.25rem 3rem;}
+
+/* ───────── légende des matières ───────── */
+.section-title{font-family:var(--display);font-weight:600;font-size:1.3rem;letter-spacing:-.01em;margin:.4rem 0 .15rem;}
+.section-sub{font-size:.85rem;color:var(--muted);margin-bottom:.9rem;}
+.legend-grid{display:flex;flex-wrap:wrap;gap:.8rem;margin-bottom:1.6rem;}
+.legend-group{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);padding:.65rem .7rem .75rem;}
+.legend-tag{font-size:.78rem;color:var(--muted);font-weight:600;margin:0 0 .5rem .15rem;}
+.legend-row{display:flex;flex-wrap:wrap;gap:.45rem;}
+.matiere-badge{border:2px solid var(--line);border-radius:14px;padding:.4rem .65rem .45rem;min-width:7.4rem;background:var(--surface);}
+.matiere-badge .top{display:flex;align-items:center;gap:.4rem;}
+.badge-dot{width:11px;height:11px;border-radius:50%;flex-shrink:0;}
+.badge-name{font-weight:700;font-size:.88rem;}
+.badge-time{font-size:.7rem;font-weight:700;color:var(--navy2);background:#FFE0EE;border-radius:8px;padding:.02rem .4rem;}
+.badge-count{display:none;font-size:.68rem;font-weight:700;padding:.03rem .42rem;border-radius:10px;color:#fff;margin-left:auto;}
+.bar{height:6px;border-radius:6px;background:var(--line);margin-top:.4rem;overflow:hidden;}
+.bar i{display:block;height:100%;border-radius:6px;background:var(--c);transition:width .4s;}
+.badge-pages{font-size:.7rem;color:var(--muted);margin-top:.2rem;display:block;}
+.revue-1{border-color:#A6DBBA;background:#F1FAF5;}.revue-1 .badge-count{display:inline;background:var(--rev1);}
+.revue-2{border-color:#E3D372;background:#FFFCEB;}.revue-2 .badge-count{display:inline;background:var(--rev2);}
+.revue-3{border-color:#F2BE8A;background:#FFF6EC;}.revue-3 .badge-count{display:inline;background:var(--rev3);}
+.revue-4{border-color:#EE9F6B;background:#FFF0E3;}.revue-4 .badge-count{display:inline;background:var(--rev4);}
+.revue-5{border-color:#EFA3A3;background:#FFF3F3;}.revue-5 .badge-count{display:inline;background:var(--rev5);}
+
+/* infos repliables */
+details.infos{background:var(--surface);border:1px solid var(--line);border-radius:var(--r-lg);margin-bottom:1.8rem;}
+details.infos summary{cursor:pointer;padding:.85rem 1.1rem;font-weight:700;font-size:.95rem;list-style:none;display:flex;justify-content:space-between;align-items:center;}
+details.infos summary::-webkit-details-marker{display:none;}
+details.infos summary::after{content:'+';font-size:1.3rem;color:var(--navy2);}
+details.infos[open] summary::after{content:'–';}
+.infos-body{padding:0 1.1rem 1.1rem;}
+.note-box{border-left:4px solid var(--navy2);background:#FFF2F8;border-radius:0 12px 12px 0;padding:.8rem 1rem;margin-bottom:.8rem;font-size:.84rem;color:var(--muted);line-height:1.65;}
+.note-box strong{color:var(--ink);}
+.note-box.warn{border-left-color:var(--sun);background:#FFFAEB;}
+.note-box ul{margin:.3rem 0 0 1.1rem;}
+.reset-link{background:none;border:none;color:var(--navy2);font-size:.82rem;text-decoration:underline;cursor:pointer;padding:0;margin-top:.4rem;}
+.symboles-legend,.badge-colors{display:flex;gap:.5rem 1rem;flex-wrap:wrap;font-size:.8rem;color:var(--muted);margin-bottom:.7rem;}
+.bc-item{display:flex;align-items:center;gap:.3rem;}
+.bc-pill{font-size:.68rem;font-weight:700;padding:.05rem .45rem;border-radius:10px;color:#fff;}
+
+/* ───────── semaines ───────── */
+.semaine-block{margin-bottom:2.2rem;scroll-margin-top:70px;}
+.semaine-header{display:flex;align-items:center;gap:.9rem;margin-bottom:.9rem;}
+.semaine-num{width:3.1rem;height:3.1rem;border-radius:16px;background:var(--navy);color:#fff;display:flex;align-items:center;justify-content:center;font-family:var(--display);font-weight:800;font-size:1.25rem;flex-shrink:0;}
+.exam-header .semaine-num{background:var(--sun);color:var(--sun-ink);font-size:1.5rem;}
+.semaine-meta{flex:1;min-width:0;}
+.semaine-title{font-family:var(--display);font-weight:600;font-size:1.12rem;letter-spacing:-.01em;line-height:1.2;}
+.semaine-dates{font-size:.8rem;color:var(--muted);}
+.semaine-side{text-align:right;flex-shrink:0;}
+.semaine-prog{font-size:.8rem;color:var(--muted);}
+.semaine-prog strong{color:var(--ink);}
+.dots{display:flex;gap:3px;justify-content:flex-end;margin-top:.25rem;}
+.dots i{width:9px;height:9px;border-radius:50%;display:block;}
+.jours-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:1rem;}
+
+/* ───────── jour ───────── */
+.jour-card{background:var(--surface);border:2px solid transparent;border-radius:var(--r-xl);box-shadow:0 1px 0 rgba(26,15,34,.04),0 10px 28px -14px rgba(26,15,34,.28);overflow:hidden;transition:border-color .2s,box-shadow .2s;}
+.jour-card.all-done{border-color:var(--ok-line);background:#F7FCF9;}
+.jour-card.today{border-color:var(--navy2);box-shadow:0 0 0 5px rgba(230,25,111,.16),0 14px 34px -14px rgba(26,15,34,.35);}
+.jour-card.swap-src{border:2.5px dashed var(--bonus-ink);}
+.jour-card.off{background:transparent;border:2px dashed var(--line2);box-shadow:none;}
+.jour-card.exam-day .jour-head{background:linear-gradient(90deg,#FFF1C2,#FFF9E3);}
+.jour-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.8rem 1rem .5rem;}
+.jour-left{display:flex;align-items:center;gap:.7rem;min-width:0;}
+.jour-big{font-family:var(--display);font-weight:800;font-size:2.15rem;line-height:1;letter-spacing:-.03em;min-width:2.1ch;}
+.jour-txt{line-height:1.2;min-width:0;}
+.jour-weekday{display:block;font-weight:700;font-size:.95rem;text-transform:capitalize;}
+.jour-datenum{display:block;font-size:.78rem;color:var(--muted);}
+.jour-head-right{display:flex;align-items:center;gap:.4rem;flex-shrink:0;}
+.jt-carry{font-weight:600;}.jt-carry b{font-weight:800;}
+.tp-total{font-size:.86rem;margin:.1rem 0 .4rem;color:var(--ink);}.tp-total span{color:#8A5A00;font-weight:600;}.tp-total b{font-weight:800;}
+.jour-total-pages{font-size:.76rem;font-weight:700;color:var(--navy2);background:#FFE0EE;border-radius:999px;padding:.18rem .6rem;white-space:nowrap;}
+.swap-btn{width:28px;height:28px;border-radius:50%;border:1.5px solid var(--line2);background:var(--surface);color:var(--navy2);cursor:pointer;font-size:.9rem;display:flex;align-items:center;justify-content:center;}
+.swap-btn:hover{background:#FFE0EE;}
+.swap-btn.active{background:var(--navy2);color:#fff;border-color:var(--navy2);}
+.tag{display:inline-block;font-size:.7rem;font-weight:700;border-radius:999px;padding:.08rem .55rem;margin-top:.25rem;}
+.tag.today-tag{background:var(--sun);color:var(--sun-ink);}
+.tag.day-note{background:var(--exam-bg);border:1px solid var(--exam-line);color:#7A5B00;}
+.tag.fait{background:var(--ok);color:#fff;}
+.jour-body{padding:.1rem .7rem .75rem;}
+
+.seance{display:flex;align-items:flex-start;gap:.7rem;padding:.75rem .85rem .75rem 1.1rem;cursor:pointer;user-select:none;position:relative;border-radius:var(--r-md);margin-top:.5rem;background:var(--tint,transparent);overflow:hidden;transition:box-shadow .15s,transform .15s;}
+.seance::before{content:'';position:absolute;left:0;top:0;bottom:0;width:6px;background:var(--c,var(--line2));}
+.seance:active{transform:scale(.985);}
+.seance.done{box-shadow:inset 0 0 0 2.5px var(--ok);}
+.seance.nocheck{cursor:default;background:var(--exam-bg);}
+.seance.nocheck::before{background:var(--exam-line);}
+.seance.nocheck:active{transform:none;}
+.seance.bonus-seance{background:var(--bonus-bg);border:1.5px dashed var(--bonus-line);cursor:default;padding-left:.9rem;}
+.seance.bonus-seance::before{display:none;}
+.check-box{width:26px;height:26px;border:2.5px solid var(--c,var(--line2));border-radius:50%;flex-shrink:0;background:#fff;display:flex;align-items:center;justify-content:center;transition:background .15s,border-color .15s,transform .2s;}
+.seance:hover .check-box{transform:scale(1.07);}
+.check-box.done{background:var(--ok);border-color:var(--ok);}
+.check-box.done::after{content:'';width:6px;height:11px;border:solid #fff;border-width:0 2.5px 2.5px 0;transform:rotate(45deg) translate(-1px,-1px);}
+.check-ph{width:26px;flex-shrink:0;text-align:center;font-size:1.15rem;}
+.seance-content{flex:1;min-width:0;}
+.seance-moment{font-size:.76rem;font-weight:600;color:var(--muted);margin-bottom:.1rem;}
+.seance-mat-row{display:flex;flex-wrap:wrap;gap:.35rem;align-items:center;}
+.seance-mat{font-weight:700;font-size:.95rem;line-height:1.3;color:var(--ink);}
+.seance-detail{font-size:.8rem;color:var(--muted);line-height:1.45;margin-top:.15rem;}
+.seance-pages-tag{font-size:.76rem;color:var(--ink);font-weight:600;margin-top:.25rem;}
+.est-tag{color:#B07A10;}
+.seance-tip{font-size:.78rem;color:#7A5B00;background:var(--exam-bg);border:1px solid var(--exam-line);border-radius:9px;padding:.28rem .6rem;margin-top:.4rem;line-height:1.4;}
+.finish-flag{font-size:.7rem;font-weight:700;padding:.07rem .5rem;border-radius:999px;white-space:nowrap;background:#fff;border:1.5px solid;}
+.finish-flag.lec1{color:var(--rev1);border-color:#A6DBBA;}
+.finish-flag.lec2{color:var(--rev2);border-color:#E3D372;}
+.finish-flag.lec3{color:var(--rev3);border-color:#F2BE8A;}
+.finish-flag.lec4{color:var(--rev4);border-color:#EE9F6B;}
+.bonus-seance .seance-moment{color:var(--bonus-ink);}
+.bonus-buttons{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.55rem;}
+.bonus-btn{font-size:.76rem;font-weight:700;padding:.3rem .75rem;border-radius:999px;border:1.5px solid var(--bonus-line);background:#fff;color:var(--bonus-ink);cursor:pointer;}
+.bonus-btn.btn-fait.active{background:var(--ok);border-color:var(--ok);color:#fff;}
+.bonus-btn.btn-nope.active{background:#98A1B8;border-color:#98A1B8;color:#fff;}
+.off-label{text-align:center;color:var(--muted);padding:1.1rem .5rem 1.4rem;font-size:.9rem;}
+.off-label b{display:block;font-size:1.8rem;margin-bottom:.2rem;}
+
+/* à finir */
+.late-edit{margin-top:.55rem;background:#fff;border:1.5px solid #E8C37A;border-radius:12px;padding:.65rem .75rem;color:var(--ink);cursor:default;text-align:left;}
+.le-title{font-weight:700;font-size:.82rem;margin-bottom:.1rem;}
+.le-help{font-size:.74rem;color:var(--muted);margin-bottom:.4rem;}
+.le-u{display:flex;gap:.5rem;align-items:flex-start;padding:.3rem .1rem;font-size:.82rem;line-height:1.35;}
+.le-u input{margin-top:.2rem;width:1.05rem;height:1.05rem;accent-color:var(--ok);flex-shrink:0;}
+.le-u em{display:block;font-style:normal;font-size:.72rem;color:var(--muted);}
+.le-note{width:100%;margin-top:.4rem;border:1.5px solid var(--line2);border-radius:10px;padding:.45rem .6rem;font-family:inherit;font-size:.82rem;resize:vertical;min-height:2.6rem;}
+.le-btns{display:flex;gap:.45rem;margin-top:.5rem;}
+.le-save{background:var(--ok);color:#fff;border:none;border-radius:999px;padding:.35rem .9rem;font-weight:700;font-size:.8rem;cursor:pointer;}
+.le-cancel{background:#fff;border:1.5px solid var(--line2);border-radius:999px;padding:.3rem .8rem;font-weight:600;font-size:.8rem;cursor:pointer;color:var(--muted);}
+.rest-box{font-size:.78rem;color:#6B4A00;margin-top:.35rem;line-height:1.4;}
+.rest-box b{color:#4A3300;}
+.late-row{margin-top:.5rem;display:flex;gap:.45rem;align-items:center;flex-wrap:wrap;}
+.late-btn{font-size:.74rem;font-weight:700;padding:.25rem .65rem;border-radius:999px;border:1.5px dashed #D9962B;background:#FFF8EA;color:#8A5A00;cursor:pointer;}
+.late-btn:hover{background:#FFEFD0;}
+.late-chip{font-size:.74rem;font-weight:700;color:#8A5A00;background:#FFE9BD;border-radius:999px;padding:.12rem .6rem;}
+.seance.carry{border:2px dashed #D9962B;background:#FFF8EA;padding-left:.9rem;}
+.seance.carry::before{background:var(--c);width:5px;}
+.seance.carry.done{border-style:solid;border-color:var(--ok);background:#F2FBF6;}
+.seance.carry .seance-moment{color:#8A5A00;}
+.tp-late{margin-top:.3rem;font-size:.72rem;font-weight:700;padding:.18rem .55rem;border-radius:999px;border:1.5px dashed #D9962B;background:#FFF8EA;color:#8A5A00;cursor:pointer;}
+.tp-row.carry{background:#FFF8EA;border:2px dashed #D9962B;}
+.tp-row.carry.done{border-style:solid;border-color:var(--ok);background:#F2FBF6;}
+#swap-banner{display:none;position:sticky;top:0;z-index:40;background:var(--navy2);color:#fff;font-size:.86rem;padding:.65rem 1rem;text-align:center;}
+#swap-banner button{margin-left:.7rem;background:#fff;color:var(--navy2);border:none;border-radius:999px;padding:.2rem .8rem;font-weight:700;cursor:pointer;}
+
+/* confettis */
+.confetti{position:fixed;z-index:60;width:9px;height:14px;border-radius:2px;pointer-events:none;animation:fall 1.3s cubic-bezier(.2,.7,.3,1) forwards;}
+@keyframes fall{0%{transform:translate(0,0) rotate(0);opacity:1;}100%{transform:translate(var(--dx),var(--dy)) rotate(var(--rot));opacity:0;}}
+@media(prefers-reduced-motion:reduce){.confetti{display:none;}html{scroll-behavior:auto;}}
+@media(max-width:560px){.jours-grid{grid-template-columns:1fr;}.ring-wrap{width:104px;height:104px;}.ring-pct{font-size:1.75rem;}}
+</style>
+</head>
+<body>
+<div id="swap-banner"></div>
+
+<header class="hero">
+ <div class="hero-in">
+  <div class="hero-top">
+    <div>
+      <h1 class="hero-title">Partiels S9</h1>
+      <p class="hero-line" id="hero-line"></p>
+    </div>
+    <div class="ring-wrap" aria-label="Progression globale">
+      <svg viewBox="0 0 120 120"><circle class="ring-bg" cx="60" cy="60" r="52"/><circle class="ring-fg" id="ring-fg" cx="60" cy="60" r="52" stroke-dasharray="0 327"/></svg>
+      <div class="ring-txt"><span class="ring-pct" id="pct-global">0%</span><span class="ring-sub">des séances</span></div>
+    </div>
+  </div>
+  <div class="chips" id="chips"></div>
+  <div class="hero-grid">
+    <section class="panel">
+      <h2>Tout le planning d'un coup d'œil</h2>
+      <p class="sub">Matin en haut, après-midi en bas. Pâle = à faire, plein = fait.</p>
+      <div class="mos-head"><span>L</span><span>M</span><span>M</span><span>J</span><span>V</span><span>S</span><span>D</span></div>
+      <div class="mos" id="mosaic"></div>
+    </section>
+    <section class="panel" id="today-panel"></section>
+  </div>
+ </div>
+</header>
+
+<nav class="nav" aria-label="Navigation"><div class="nav-in" id="nav"></div></nav>
+
+<main>
+  <h2 class="section-title">Les matières, dans l'ordre des partiels</h2>
+  <p class="section-sub" id="legend-total"></p>
+  <div class="legend-grid" id="legend"></div>
+
+  <details class="infos">
+    <summary>À savoir : hypothèses, relectures, symboles</summary>
+    <div class="infos-body">
+<div class="note-box">
+  <strong>Comment lire ce planning :</strong> chaque demi-journée = une matière, toujours dans l'ordre du cours, et on s'arrête <strong>toujours en fin de chapitre</strong> (une séance peut donc dépasser un peu l'objectif). Soirées libres.
+  <strong>Jours OFF :</strong> 13 et 20 déc. · <strong>25 déc. et 1er janv. = zéro révision</strong> · 24 et 31 déc. = révision légère. Le bouton <strong>⇄</strong> sur un jour permet de l'échanger avec un autre jour de la même semaine (ex. ton dimanche OFF ↔ un samedi chargé) ; tes cases cochées suivent la séance.
+  <button class="reset-link" id="reset-swaps">Remettre les jours comme prévu</button>
+</div>
+<div class="note-box warn">
+  <strong>Hypothèses :</strong>
+  <ul>
+   <li>Révisions qui démarrent <strong>mercredi 9 décembre</strong> (matin et après-midi), avec une journée un peu plus légère car tu dois aussi remettre tes cours au propre et les fiches.</li>
+   <li><strong>Pat. RN</strong> et <strong>ADJ</strong> : fiches utilisables dès le <strong>10 décembre</strong> · <strong>FDPE</strong> : dès le <strong>17 décembre</strong> (cours fini le 16) · <strong>TA &amp; PJ</strong> : dès le <strong>19 décembre</strong> (cours fini le matin du 18, fiches à faire ensuite).</li>
+   <li>Ces 4 matières sont comptées <strong>≈ 36 pages</strong> chacune (estimation, repérée « estim. »). Quand tu m'enverras les vraies fiches, je remplace le détail en gardant tes cases cochées.</li>
+   <li><strong>Ordre :</strong> FPPD + Env. la 1ère semaine, puis PCMI + Pat. RN, puis FDPE + TA &amp; PJ, puis DJ &amp; RS, FDPVE et ADJ (en dernier, avant-dernier partiel).</li>
+   <li><strong>Oral (Env. · Pat. RN · PCMI)</strong> : jour et heure pas encore connus (lundi 4 ou mardi 5 janvier, après-midi) → planning prévu pour le pire cas, lundi 4.</li>
+   <li>Total à lire en 1ère lecture (fiches complètes) : <strong>315 pages</strong>, du 9 décembre au 2 janvier, soit 14 à 18 p./jour en semaine et 9 à 13 p. les jours plus légers.</li>
+   <li><strong>Relectures</strong> (fiches synthèse) : les séances avec case à cocher sont obligatoires (FPPD le 3, ADJ/DJ &amp; RS le 5, FDPE/TA le 6, ADJ/DJ &amp; RS le 8). Relecture Env. + Pat. RN + PCMI obligatoire avant l'oral (lundi 4 entre FPPD et l'oral, ou mardi 5 matin — provisoire tant que l'horaire n'est pas connu). Les cases bleues sont en bonus : « ✅ Fait » = relue en entier → compte comme une lecture de plus ; sinon diagonale → « ⏭ Pas eu le temps ». Les « Relis… » rapides avant les épreuves ne comptent pas.</li>
+  </ul>
+</div>
+<div class="symboles-legend">
+  <span class="sym-item">🏁 Fin lecture 1</span>
+  <span class="sym-item">🔄 Fin 2ème lecture</span>
+  <span class="sym-item">⭐ Fin 3ème lecture</span>
+  <span class="sym-item">🎯 Fin 4ème lecture</span>
+  <span class="sym-item">📋 Case bleue = bonus optionnel si tu as le temps</span>
+  <span class="sym-item">✓ = séance cochée</span>
+  <span class="sym-item">⇄ = échanger deux jours de la semaine</span>
+</div>
+<div class="badge-colors">
+  <strong style="color:var(--text);margin-right:0.3rem;">Badges :</strong>
+  <span class="bc-item"><span class="bc-pill" style="background:var(--rev1-pill)">1x</span> vert</span>
+  <span class="bc-item"><span class="bc-pill" style="background:var(--rev2-pill)">2x</span> jaune</span>
+  <span class="bc-item"><span class="bc-pill" style="background:var(--rev3-pill)">3x</span> orange</span>
+  <span class="bc-item"><span class="bc-pill" style="background:var(--rev4-pill)">4x</span> orange foncé</span>
+  <span class="bc-item"><span class="bc-pill" style="background:var(--rev5-pill)">5x</span> rouge</span>
+</div>
+
+      <div class="note-box"><strong>⏳ Pas eu le temps de finir une séance ?</strong> Appuie sur « Pas eu le temps de finir » sur la séance. Un bloc « À finir » apparaît le jour suivant, à part : les séances prévues ce jour-là ne bougent pas. Tu peux préciser ce qui reste (chapitres déjà finis, page où tu t'es arrêtée) : le bloc « À finir » n'affiche alors que le reste. Quand tu coches ce bloc, la séance d'origine se coche aussi (et la journée d'origine passe en vert si tout est fait).</div>
+    </div>
+  </details>
+
+  <div id="planning-container"></div>
+</main>
+
+<script>
+const MATS=[{"id": "fppd", "label": "FPPD", "pages": 33, "color": "#9B45FF", "est": false}, {"id": "env", "label": "Env.", "pages": 33, "color": "#14C95A", "est": false}, {"id": "pcmi", "label": "PCMI", "pages": 38, "color": "#FF6A00", "est": false}, {"id": "patrn", "label": "Pat. RN", "pages": 25, "color": "#F2B000", "est": false}, {"id": "fdpvE", "label": "FDPVE", "pages": 38, "color": "#1E7CFF", "est": false}, {"id": "djrs", "label": "DJ & RS", "pages": 29, "color": "#FF2E7E", "est": false}, {"id": "adj", "label": "ADJ", "pages": 31, "color": "#5B6B8C", "est": false}, {"id": "fdpe", "label": "FDPE", "pages": 36, "color": "#00B8AA", "est": true}, {"id": "ta", "label": "TA & PJ", "pages": 36, "color": "#A0522D", "est": true}, {"id": "oral", "label": "Oral", "pages": 0, "color": "#8b6f47", "hidden": true}];
+const ALL=MATS;
+function getM(id){return ALL.find(m=>m.id===id);}
+const DAYS=[{"date": "2026-12-09", "seances": [{"mid": "fppd", "mom": "Matin", "lab": "FPPD — Chap. introductifs 1 à 4 + Thème 1 · Intro.", "det": "Chap. introductifs 1 à 4 (p.1–5) + Thème 1 · Intro. (p.6–7)", "p": 7, "u": [["Chap. introductifs 1 à 4", "p.1–5", 5], ["Thème 1 · Intro.", "p.6–7", 2]]}, {"mid": "env", "mom": "Après-midi", "lab": "Env. — Intro. Chap. 1 + Intro. Chap. 2", "det": "Intro. Chap. 1 (p.1–3) + Intro. Chap. 2 (p.4–7)", "p": 7, "u": [["Intro. Chap. 1", "p.1–3", 3], ["Intro. Chap. 2", "p.4–7", 4]]}], "note": "Journée un peu plus légère (fiches à faire)"}, {"date": "2026-12-10", "seances": [{"mid": "fppd", "mom": "Matin", "lab": "FPPD — Thème 1 · P1 Chap. 1 + P1 Chap. 2", "det": "Thème 1 · P1 Chap. 1 (p.8–13) + Thème 1 · P1 Chap. 2 (p.14–16)", "p": 9, "u": [["Thème 1 · P1 Chap. 1", "p.8–13", 6], ["Thème 1 · P1 Chap. 2", "p.14–16", 3]]}, {"mid": "env", "mom": "Après-midi", "lab": "Env. — P1 Chap. 1 + P1 Chap. 2", "det": "P1 Chap. 1 (p.8–11) + P1 Chap. 2 (p.12–13)", "p": 6, "u": [["P1 Chap. 1", "p.8–11", 4], ["P1 Chap. 2", "p.12–13", 2]]}]}, {"date": "2026-12-11", "seances": [{"mid": "fppd", "mom": "Matin", "lab": "FPPD — Thème 1 · P2 Intro. + P2 Chap. 1", "det": "Thème 1 · P2 Intro. (p.17–19) + Thème 1 · P2 Chap. 1 (p.20–27)", "p": 11, "u": [["Thème 1 · P2 Intro.", "p.17–19", 3], ["Thème 1 · P2 Chap. 1", "p.20–27", 8]]}, {"mid": "env", "mom": "Après-midi", "lab": "Env. — P1 Chap. 3 + P1 Chap. 4", "det": "P1 Chap. 3 (p.14–16) + P1 Chap. 4 (p.17–18)", "p": 5, "u": [["P1 Chap. 3", "p.14–16", 3], ["P1 Chap. 4", "p.17–18", 2]]}]}, {"date": "2026-12-12", "seances": [{"mid": "fppd", "mom": "Matin", "lab": "FPPD — Thème 1 · P2 Chap. 2 + Mémo final", "det": "Thème 1 · P2 Chap. 2 (p.28–32) + Mémo final (p.33)", "p": 6, "u": [["Thème 1 · P2 Chap. 2", "p.28–32", 5], ["Mémo final", "p.33", 1]], "cm": "lec1"}, {"mid": "env", "mom": "Après-midi", "lab": "Env. — P2 Chap. 1", "det": "P2 Chap. 1 (p.19–25)", "p": 7, "u": [["P2 Chap. 1", "p.19–25", 7]]}]}, {"date": "2026-12-13", "off": true}, {"date": "2026-12-14", "seances": [{"mid": "env", "mom": "Matin", "lab": "Env. — P2 Chap. 2", "det": "P2 Chap. 2 (p.26–33)", "p": 8, "u": [["P2 Chap. 2", "p.26–33", 8]], "cm": "lec1"}, {"mid": "pcmi", "mom": "Après-midi", "lab": "PCMI — Intro. Chap. 1, 2, 3", "det": "Intro. Chap. 1, 2, 3 (p.1–6)", "p": 6, "u": [["Intro. Chap. 1, 2, 3", "p.1–6", 6]]}]}, {"date": "2026-12-15", "seances": [{"mid": "pcmi", "mom": "Matin", "lab": "PCMI — P1 Chap. 1", "det": "P1 Chap. 1 (p.7–12)", "p": 6, "u": [["P1 Chap. 1", "p.7–12", 6]]}, {"mid": "patrn", "mom": "Après-midi", "lab": "Pat. RN — Intro. + P1 Chap. 1", "det": "Intro. (p.1–3) + P1 Chap. 1 (p.4–7)", "p": 7, "u": [["Intro.", "p.1–3", 3], ["P1 Chap. 1", "p.4–7", 4]]}]}, {"date": "2026-12-16", "seances": [{"mid": "pcmi", "mom": "Matin", "lab": "PCMI — P1 Chap. 2", "det": "P1 Chap. 2 (p.13–21)", "p": 9, "u": [["P1 Chap. 2", "p.13–21", 9]]}, {"mid": "patrn", "mom": "Après-midi", "lab": "Pat. RN — P1 Chap. 2", "det": "P1 Chap. 2 (p.8–15)", "p": 8, "u": [["P1 Chap. 2", "p.8–15", 8]]}]}, {"date": "2026-12-17", "seances": [{"mid": "pcmi", "mom": "Matin", "lab": "PCMI — P2 Intro. + P2 Chap. 1", "det": "P2 Intro. (p.22–25) + P2 Chap. 1 (p.26–30)", "p": 9, "u": [["P2 Intro.", "p.22–25", 4], ["P2 Chap. 1", "p.26–30", 5]]}, {"mid": "patrn", "mom": "Après-midi", "lab": "Pat. RN — P2 Chap. 1", "det": "P2 Chap. 1 (p.16–20)", "p": 5, "u": [["P2 Chap. 1", "p.16–20", 5]]}]}, {"date": "2026-12-18", "seances": [{"mid": "pcmi", "mom": "Matin", "lab": "PCMI — P2 Chap. 2 → P3 Intro.", "det": "P2 Chap. 2 (p.31–33) + Conférence IA (p.34–35) + P3 Intro. (p.36–38)", "p": 8, "u": [["P2 Chap. 2", "p.31–33", 3], ["Conférence IA", "p.34–35", 2], ["P3 Intro.", "p.36–38", 3]], "cm": "lec1"}, {"mid": "patrn", "mom": "Après-midi", "lab": "Pat. RN — P2 Chap. 2", "det": "P2 Chap. 2 (p.21–25)", "p": 5, "u": [["P2 Chap. 2", "p.21–25", 5]], "cm": "lec1"}]}, {"date": "2026-12-19", "seances": [{"mid": "fdpe", "mom": "Matin", "lab": "FDPE — tranches 1 à 2 (estimation)", "det": "≈ 6 p. d'après l'estimation de 36 p. — fiche pas encore prête, le vrai découpage par chapitre viendra avec la fiche", "p": 6, "est": true, "u": [["Tranche 1 (estim.)", "—", 3], ["Tranche 2 (estim.)", "—", 3]]}, {"mid": "ta", "mom": "Après-midi", "lab": "TA & PJ — tranches 1 à 2 (estimation)", "det": "≈ 6 p. d'après l'estimation de 36 p. — fiche pas encore prête, le vrai découpage par chapitre viendra avec la fiche", "p": 6, "est": true, "u": [["Tranche 1 (estim.)", "—", 3], ["Tranche 2 (estim.)", "—", 3]]}]}, {"date": "2026-12-20", "off": true}, {"date": "2026-12-21", "seances": [{"mid": "fdpe", "mom": "Matin", "lab": "FDPE — tranches 3 à 5 (estimation)", "det": "≈ 9 p. d'après l'estimation de 36 p. — fiche pas encore prête, le vrai découpage par chapitre viendra avec la fiche", "p": 9, "est": true, "u": [["Tranche 3 (estim.)", "—", 3], ["Tranche 4 (estim.)", "—", 3], ["Tranche 5 (estim.)", "—", 3]]}, {"mid": "ta", "mom": "Après-midi", "lab": "TA & PJ — tranches 3 à 5 (estimation)", "det": "≈ 9 p. d'après l'estimation de 36 p. — fiche pas encore prête, le vrai découpage par chapitre viendra avec la fiche", "p": 9, "est": true, "u": [["Tranche 3 (estim.)", "—", 3], ["Tranche 4 (estim.)", "—", 3], ["Tranche 5 (estim.)", "—", 3]]}]}, {"date": "2026-12-22", "seances": [{"mid": "fdpe", "mom": "Matin", "lab": "FDPE — tranches 6 à 8 (estimation)", "det": "≈ 9 p. d'après l'estimation de 36 p. — fiche pas encore prête, le vrai découpage par chapitre viendra avec la fiche", "p": 9, "est": true, "u": [["Tranche 6 (estim.)", "—", 3], ["Tranche 7 (estim.)", "—", 3], ["Tranche 8 (estim.)", "—", 3]]}, {"mid": "ta", "mom": "Après-midi", "lab": "TA & PJ — tranches 6 à 8 (estimation)", "det": "≈ 9 p. d'après l'estimation de 36 p. — fiche pas encore prête, le vrai découpage par chapitre viendra avec la fiche", "p": 9, "est": true, "u": [["Tranche 6 (estim.)", "—", 3], ["Tranche 7 (estim.)", "—", 3], ["Tranche 8 (estim.)", "—", 3]]}]}, {"date": "2026-12-23", "seances": [{"mid": "fdpe", "mom": "Matin", "lab": "FDPE — tranches 9 à 12 (estimation)", "det": "≈ 12 p. d'après l'estimation de 36 p. — fiche pas encore prête, le vrai découpage par chapitre viendra avec la fiche", "p": 12, "est": true, "u": [["Tranche 9 (estim.)", "—", 3], ["Tranche 10 (estim.)", "—", 3], ["Tranche 11 (estim.)", "—", 3], ["Tranche 12 (estim.)", "—", 3]], "cm": "lec1"}, {"mid": "ta", "mom": "Après-midi", "lab": "TA & PJ — tranches 9 à 10 (estimation)", "det": "≈ 6 p. d'après l'estimation de 36 p. — fiche pas encore prête, le vrai découpage par chapitre viendra avec la fiche", "p": 6, "est": true, "u": [["Tranche 9 (estim.)", "—", 3], ["Tranche 10 (estim.)", "—", 3]]}]}, {"date": "2026-12-24", "seances": [{"mid": "ta", "mom": "Matin", "lab": "TA & PJ — tranches 11 à 12 (estimation)", "det": "≈ 6 p. d'après l'estimation de 36 p. — fiche pas encore prête, le vrai découpage par chapitre viendra avec la fiche", "p": 6, "est": true, "u": [["Tranche 11 (estim.)", "—", 3], ["Tranche 12 (estim.)", "—", 3]], "cm": "lec1"}, {"mid": "adj", "mom": "Après-midi", "lab": "ADJ — Intro. Partie 1", "det": "Intro. Partie 1 (p.1–3)", "p": 3, "u": [["Intro. Partie 1", "p.1–3", 3]]}], "note": "🎄 Veille de Noël · léger"}, {"date": "2026-12-25", "off": true, "lock": true, "offLabel": "🎄 Noël — zéro révision, tes cours ne sont pas touchés"}, {"date": "2026-12-26", "seances": [{"mid": "djrs", "mom": "Matin", "lab": "DJ & RS — Intro. + P1 Chap. 1", "det": "Intro. (p.1–2) + P1 Chap. 1 (p.2–3)", "p": 4, "u": [["Intro.", "p.1–2", 2], ["P1 Chap. 1", "p.2–3", 2]]}, {"mid": "fdpvE", "mom": "Après-midi", "lab": "FDPVE — Intro. + Chap. préliminaire", "det": "Intro. (p.1–3) + Chap. préliminaire (p.4–9)", "p": 9, "u": [["Intro.", "p.1–3", 3], ["Chap. préliminaire", "p.4–9", 6]]}]}, {"date": "2026-12-27", "seances": [{"mid": "djrs", "mom": "Matin", "lab": "DJ & RS — P1 Chap. 2", "det": "P1 Chap. 2 (p.4–9)", "p": 6, "u": [["P1 Chap. 2", "p.4–9", 6]]}, {"mid": "fdpvE", "mom": "Après-midi", "lab": "FDPVE — P1 Chap. 1", "det": "P1 Chap. 1 (p.10–14)", "p": 5, "u": [["P1 Chap. 1", "p.10–14", 5]]}]}, {"date": "2026-12-28", "seances": [{"mid": "djrs", "mom": "Matin", "lab": "DJ & RS — P2 Chap. 1 + P2 Chap. 2", "det": "P2 Chap. 1 (p.10–13) + P2 Chap. 2 (p.14–19)", "p": 10, "u": [["P2 Chap. 1", "p.10–13", 4], ["P2 Chap. 2", "p.14–19", 6]]}, {"mid": "fdpvE", "mom": "Après-midi", "lab": "FDPVE — P1 Chap. 2 → P2 Chap. 1", "det": "P1 Chap. 2 (p.15–17) + P1 Chap. 3 (p.18–19) + P2 Chap. 1 (p.20–21)", "p": 7, "u": [["P1 Chap. 2", "p.15–17", 3], ["P1 Chap. 3", "p.18–19", 2], ["P2 Chap. 1", "p.20–21", 2]]}]}, {"date": "2026-12-29", "seances": [{"mid": "djrs", "mom": "Matin", "lab": "DJ & RS — P2 Chap. 3", "det": "P2 Chap. 3 (p.20–28)", "p": 9, "u": [["P2 Chap. 3", "p.20–28", 9]], "cm": "lec1"}, {"mid": "fdpvE", "mom": "Après-midi", "lab": "FDPVE — P2 Chap. 2 + P2 Chap. 3", "det": "P2 Chap. 2 (p.22–23) + P2 Chap. 3 (p.24–29)", "p": 8, "u": [["P2 Chap. 2", "p.22–23", 2], ["P2 Chap. 3", "p.24–29", 6]]}]}, {"date": "2026-12-30", "seances": [{"mid": "fdpvE", "mom": "Matin", "lab": "FDPVE — P3 Intro.", "det": "P3 Intro. (p.30–38)", "p": 9, "u": [["P3 Intro.", "p.30–38", 9]], "cm": "lec1"}, {"mid": "adj", "mom": "Après-midi", "lab": "ADJ — Intro. Partie 2 → P3 Séance 3", "det": "Intro. Partie 2 (p.4–5) + P3 Séance 2 (p.6–7) + P3 Séance 3 (p.8–11)", "p": 8, "u": [["Intro. Partie 2", "p.4–5", 2], ["P3 Séance 2", "p.6–7", 2], ["P3 Séance 3", "p.8–11", 4]]}]}, {"date": "2026-12-31", "seances": [{"mid": "adj", "mom": "Matin", "lab": "ADJ — P3 Séance 4 + P3 Séance 5", "det": "P3 Séance 4 (p.12–14) + P3 Séance 5 (p.15–18)", "p": 7, "u": [["P3 Séance 4", "p.12–14", 3], ["P3 Séance 5", "p.15–18", 4]]}, {"mid": "adj", "mom": "Après-midi", "lab": "ADJ — P3 Séance 6", "det": "P3 Séance 6 (p.19–21)", "p": 3, "u": [["P3 Séance 6", "p.19–21", 3]]}], "note": "🥂 Réveillon · léger"}, {"date": "2027-01-01", "off": true, "lock": true, "offLabel": "🎆 1er janvier — zéro révision"}, {"date": "2027-01-02", "seances": [{"mid": "adj", "mom": "Matin", "lab": "ADJ — P3 Séance 7 + P3 Séance 8", "det": "P3 Séance 7 (p.22–24) + P3 Séance 8 (p.25–26)", "p": 5, "u": [["P3 Séance 7", "p.22–24", 3], ["P3 Séance 8", "p.25–26", 2]]}, {"mid": "adj", "mom": "Après-midi", "lab": "ADJ — P3 Séance 9 → P4 Fiches auteurs", "det": "P3 Séance 9 (p.27–29) + P4 Glossaire des notions (p.30) + P4 Fiches auteurs (p.31)", "p": 5, "u": [["P3 Séance 9", "p.27–29", 3], ["P4 Glossaire des notions", "p.30", 1], ["P4 Fiches auteurs", "p.31", 1]], "cm": "lec1"}]}, {"date": "2027-01-03", "note": "🌙 Veille de FPPD", "seances": [{"mid": "fppd", "mom": "Matin", "lab": "🔄 Relecture FPPD — fiches synthèse, en entier", "det": "Relecture complète des fiches synthèse (obligatoire) : cette séance compte comme une lecture de plus.", "p": 0, "cm": "lec2", "tip": "💡 Examen FPPD demain à 9h — relis tout en entier aujourd'hui"}, {"mid": "env", "mom": "Après-midi", "lab": "Relecture Env. — fiches synthèse", "det": "En entier si tu as le temps (« Fait » = relue en entier : ça compte comme une lecture de plus). Sinon, relecture rapide en diagonale, et « Pas eu le temps » — ce n'est pas grave.", "p": 0, "bonus": true, "cm": "lec2"}, {"mid": "patrn", "mom": "Après-midi", "lab": "Relecture Pat. RN — fiches synthèse", "det": "En entier si tu as le temps (« Fait » = relue en entier : ça compte comme une lecture de plus). Sinon, relecture rapide en diagonale, et « Pas eu le temps » — ce n'est pas grave.", "p": 0, "bonus": true, "cm": "lec2"}, {"mid": "pcmi", "mom": "Après-midi", "lab": "Relecture PCMI — fiches synthèse", "det": "En entier si tu as le temps (« Fait » = relue en entier : ça compte comme une lecture de plus). Sinon, relecture rapide en diagonale, et « Pas eu le temps » — ce n'est pas grave.", "p": 0, "bonus": true, "cm": "lec2"}]}, {"date": "2027-01-04", "exam": true, "seances": [{"mid": "fppd", "mom": "Avant 9h", "lab": "Relis FPPD — l'ensemble du cours", "det": "Relis tout ce que tu peux de ton cours FPPD, l'ensemble si possible", "p": 0, "rel": true, "tip": "💡 Relis FPPD avant l'exam"}, {"mid": "fppd", "mom": "9h–12h", "lab": "🎓 EXAMEN FPPD", "det": "Fondements philosophiques et politiques du droit", "p": 0, "exam": true}, {"mid": "oral", "mom": "Entre FPPD et l'oral", "lab": "Relecture Env. + Pat. RN + PCMI", "det": "Plans, définitions, mots-clés (fiches synthèse) avant l'oral", "p": 0, "rel": true, "tip": "⚠️ Provisoire : prévu pour un oral lundi après-midi. Si l'oral est mardi, ce créneau sera déplacé."}, {"mid": "oral", "mom": "Après-midi", "lab": "🎓 EXAMEN ORAL — Env. · Pat. RN · PCMI", "det": "Une matière tirée au sort, puis questions courtes sur les autres", "p": 0, "exam": true, "tip": "⚠️ Jour et heure de passage à confirmer : lundi 4 OU mardi 5 janvier (après-midi). Vérifie ta convocation."}]}, {"date": "2027-01-05", "exam": true, "seances": [{"mid": "oral", "mom": "Matin", "lab": "Relecture Env. + Pat. RN + PCMI", "det": "Plans, définitions, mots-clés (fiches synthèse) pour l'oral de cet après-midi", "p": 0, "rel": true, "tip": "⚠️ Provisoire : prévu pour un oral mardi après-midi."}, {"mid": "oral", "mom": "Après-midi", "lab": "🎓 EXAMEN ORAL — si pas passé lundi", "det": "Env. · Pat. RN · PCMI", "p": 0, "exam": true, "tip": "⚠️ Seulement si ta convocation est mardi après-midi."}, {"mid": "adj", "mom": "Après l'oral / fin d'après-midi", "lab": "🔄 Relecture ADJ — fiches synthèse, en entier", "det": "Relecture complète des fiches synthèse (obligatoire) : cette séance compte comme une lecture de plus.", "p": 0, "cm": "lec2"}, {"mid": "djrs", "mom": "Après l'oral / fin d'après-midi", "lab": "🔄 Relecture DJ & RS — fiches synthèse, en entier", "det": "Relecture complète des fiches synthèse (obligatoire) : cette séance compte comme une lecture de plus.", "p": 0, "cm": "lec2"}]}, {"date": "2027-01-06", "note": "Pas d'examen", "seances": [{"mid": "fdpe", "mom": "Matin", "lab": "🔄 Relecture FDPE — fiches synthèse, en entier", "det": "Relecture complète des fiches synthèse (obligatoire) : cette séance compte comme une lecture de plus.", "p": 0, "cm": "lec2", "tip": "💡 Examen FDPE demain à 9h"}, {"mid": "ta", "mom": "Après-midi", "lab": "🔄 Relecture TA & PJ — fiches synthèse, en entier", "det": "Relecture complète des fiches synthèse (obligatoire) : cette séance compte comme une lecture de plus.", "p": 0, "cm": "lec2", "tip": "💡 Examen TA & PJ demain à 14h"}]}, {"date": "2027-01-07", "exam": true, "seances": [{"mid": "fdpe", "mom": "Avant 9h", "lab": "Relis FDPE — points clés", "det": "Plans et définitions", "p": 0, "rel": true, "tip": "💡 Relis FDPE avant l'exam"}, {"mid": "fdpe", "mom": "9h–12h", "lab": "🎓 EXAMEN FDPE", "det": "Fondements du droit public européen", "p": 0, "exam": true}, {"mid": "ta", "mom": "12h–14h", "lab": "Relis TA & PJ — points clés", "det": "Entre les deux épreuves", "p": 0, "rel": true, "tip": "💡 Relis TA & PJ entre les deux épreuves"}, {"mid": "ta", "mom": "14h–16h", "lab": "🎓 EXAMEN TA & PJ", "det": "Techniques d'argumentation et persuasion juridique", "p": 0, "exam": true}, {"mid": "fdpvE", "mom": "Soir", "lab": "Relecture FDPVE — fiches synthèse", "det": "En entier si tu as le temps (« Fait » = relue en entier : ça compte comme une lecture de plus). Sinon, relecture rapide en diagonale, et « Pas eu le temps » — ce n'est pas grave.", "p": 0, "bonus": true, "cm": "lec2", "tip": "💡 Examen FDPVE demain à 9h"}]}, {"date": "2027-01-08", "exam": true, "seances": [{"mid": "fdpvE", "mom": "Avant 9h", "lab": "Relis FDPVE — points clés", "det": "Plans et définitions", "p": 0, "rel": true, "tip": "💡 Relis FDPVE avant l'exam"}, {"mid": "fdpvE", "mom": "9h–12h", "lab": "🎓 EXAMEN FDPVE", "det": "Fondements du droit privé européen", "p": 0, "exam": true}, {"mid": "adj", "mom": "12h–14h30", "lab": "🔄 Relecture ADJ — fiches synthèse, en entier", "det": "Relecture complète des fiches synthèse (obligatoire) : cette séance compte comme une lecture de plus.", "p": 0, "cm": "lec3", "tip": "💡 Relis ADJ puis DJ & RS avant l'épreuve ADJ de 14h30"}, {"mid": "djrs", "mom": "12h–14h30", "lab": "🔄 Relecture DJ & RS — fiches synthèse, en entier", "det": "Relecture complète des fiches synthèse (obligatoire) : cette séance compte comme une lecture de plus.", "p": 0, "cm": "lec3"}, {"mid": "adj", "mom": "14h30–15h30", "lab": "🎓 EXAMEN ADJ", "det": "Analyse de documents juridiques", "p": 0, "exam": true}, {"mid": "djrs", "mom": "15h30–16h10", "lab": "Relis DJ & RS — points clés", "det": "Pause de 40 min entre ADJ et DJ & RS : plans, définitions, mots-clés", "p": 0, "rel": true, "tip": "💡 Relis DJ & RS pendant ta pause entre les deux épreuves"}, {"mid": "djrs", "mom": "16h10–17h10", "lab": "🎓 EXAMEN DJ & RS", "det": "Documentation juridique et recherche de sources", "p": 0, "exam": true}, {"mid": "oral", "mom": "Après", "lab": "🎉 Partiels terminés !", "det": "Bravo — tu as tout donné 🏆", "p": 0, "exam": true}]}];
+const SEMAINES=[{"num": 1, "title": "1ère lecture — FPPD · Env.", "dates": "9 → 13 décembre 2026", "slice": [0, 4]}, {"num": 2, "title": "1ère lecture — Env. · PCMI · Pat. RN · FDPE · TA & PJ", "dates": "14 → 20 décembre 2026", "slice": [5, 11]}, {"num": 3, "title": "1ère lecture — FDPE · TA & PJ · ADJ · DJ & RS · FDPVE ☃️", "dates": "21 → 27 décembre 2026 (25 déc. = zéro révision)", "slice": [12, 18]}, {"num": 4, "title": "Fin de 1ère lecture — DJ & RS · FDPVE · ADJ puis relectures", "dates": "28 décembre → 3 janvier 2027 (1er janv. = zéro révision)", "slice": [19, 25]}, {"num": 5, "title": "🎓 PARTIELS S9", "dates": "4 → 8 janvier 2027", "slice": [26, 30], "exam": true}];
+const LEGEND_TOTAL="299 pages en 1ère lecture (dont ≈72 estimées pour FDPE et TA & PJ)";
+
+const KEY='partiels_s9_v1';
+const MAPKEY='partiels_s9_v1_map';
+let state={};
+try{state=JSON.parse(localStorage.getItem(KEY))||{};}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){}}
+
+const CONTENT={};DAYS.forEach(d=>{CONTENT[d.date]=d;});
+let slotMap={};
+try{slotMap=JSON.parse(localStorage.getItem(MAPKEY))||{};}catch(e){}
+(function sanitize(){
+  const slots=DAYS.map(d=>d.date);const seen={};let ok=true;
+  slots.forEach(s=>{const c=slotMap[s]||s;if(!CONTENT[c]||seen[c])ok=false;seen[c]=1;});
+  if(!ok)slotMap={};
+})();
+function saveMap(){try{localStorage.setItem(MAPKEY,JSON.stringify(slotMap));}catch(e){}}
+function contentAt(slotDate){return CONTENT[slotMap[slotDate]||slotDate];}
+function weekOfSlot(date){const i=DAYS.findIndex(d=>d.date===date);return SEMAINES.findIndex(s=>i>=s.slice[0]&&i<=s.slice[1]);}
+function mainOf(d){return (d.seances||[]).filter(s=>!s.bonus);}
+function idxOf(jour,s){return (jour.seances||[]).indexOf(s);}
+function keyOf(jour,s){return jour.date+'_'+idxOf(jour,s);}
+function checkable(jour){return mainOf(jour).filter(s=>!s.exam);}
+let CARRY={byTarget:{},targetOf:{}};
+function computeCarry(){
+  const by={},to={};
+  DAYS.forEach((slot,i)=>{
+    const j=contentAt(slot.date);if(j.off)return;
+    checkable(j).forEach(s=>{
+      const key=keyOf(j,s);
+      if(!state['late_'+key])return;
+      let t=-1;
+      for(let x=i+1;x<DAYS.length;x++){if(!contentAt(DAYS[x].date).off){t=x;break;}}
+      if(t<0)t=i;
+      const td=DAYS[t].date;
+      (by[td]=by[td]||[]).push({jour:j,s:s,key:key,orig:slot.date});
+      to[key]=td;
+    });
+  });
+  CARRY={byTarget:by,targetOf:to};
+}
+function lateCount(){let n=0;DAYS.forEach(slot=>{const j=contentAt(slot.date);if(j.off)return;checkable(j).forEach(s=>{const k=keyOf(j,s);if(state['late_'+k]&&!state[k])n++;});});return n;}
+let editing=null;
+function lateInfo(key){return state['lateinfo_'+key]||null;}
+function restUnits(s,key){const inf=lateInfo(key);if(!s.u)return[];if(inf&&Array.isArray(inf.rest))return s.u.filter((u,i)=>inf.rest.includes(i));return s.u;}
+function restPages(s,key){const inf=lateInfo(key);if(s.u&&inf&&Array.isArray(inf.rest))return s.u.filter((u,i)=>inf.rest.includes(i)).reduce((a,u)=>a+u[2],0);return s.p||0;}
+function restHtml(s,key){
+  const inf=lateInfo(key);let h='';
+  if(inf&&Array.isArray(inf.rest)&&s.u&&inf.rest.length<s.u.length){
+    h+=`<b>Il reste :</b> ${restUnits(s,key).map(u=>u[0]+(u[1]&&u[1]!=='—'?' ('+u[1]+')':'')).join(' + ')} · ${restPages(s,key)} p.`;
+  }
+  if(inf&&inf.note)h+=(h?'<br>':'')+`<b>Précision :</b> ${inf.note.replace(/[<>&]/g,c=>({'<':'&lt;','>':'&gt;','&':'&amp;'}[c]))}`;
+  return h?`<div class="rest-box">${h}</div>`:'';
+}
+function editorHtml(s,key){
+  const inf=lateInfo(key);
+  const rest=inf&&Array.isArray(inf.rest)?inf.rest:null;
+  const units=(s.u||[]).map((u,i)=>`<label class="le-u"><input type="checkbox" data-ui="${i}" ${rest&&!rest.includes(i)?'checked':''}><span><b>${u[0]}</b><em>${u[1]&&u[1]!=='—'?u[1]+' · ':''}${u[2]} p.</em></span></label>`).join('');
+  const note=inf&&inf.note?inf.note.replace(/"/g,'&quot;'):'';
+  return `<div class="late-edit" data-ekey="${key}" data-n="${(s.u||[]).length}" onclick="event.stopPropagation()">
+    <div class="le-title">Qu'est-ce qui reste à faire ?</div>
+    ${units?`<div class="le-help">Coche ce que tu as déjà fini en entier.</div>${units}`:''}
+    <textarea class="le-note" placeholder="Précision (ex. : arrêtée à la p.12, au milieu du chap. 2)">${note}</textarea>
+    <div class="le-btns"><button type="button" class="le-save">Enregistrer</button><button type="button" class="le-cancel">Fermer</button></div>
+  </div>`;
+}
+function bindEditors(){
+  document.querySelectorAll('.late-edit').forEach(box=>{
+    const key=box.dataset.ekey;
+    box.querySelector('.le-cancel').addEventListener('click',e=>{e.stopPropagation();editing=null;refresh();});
+    box.querySelector('.le-save').addEventListener('click',e=>{
+      e.stopPropagation();
+      const n=parseInt(box.dataset.n,10)||0;
+      const rest=[];
+      box.querySelectorAll('input[type=checkbox]').forEach(c=>{if(!c.checked)rest.push(parseInt(c.dataset.ui,10));});
+      const note=box.querySelector('.le-note').value.trim();
+      if(n>0&&rest.length===0){state[key]=true;delete state['late_'+key];delete state['lateinfo_'+key];}
+      else{state['late_'+key]=true;state['lateinfo_'+key]={rest:n>0?rest:null,note:note};}
+      editing=null;save();refresh();
+    });
+  });
+}
+function openEditor(key){editing=key;state['late_'+key]=true;save();refresh();}
+function setLate(key,val){if(val){state['late_'+key]=true;editing=key;}else{delete state['late_'+key];delete state['lateinfo_'+key];if(editing===key)editing=null;}save();refresh();}
+function dayHasLate(j){return checkable(j).some(s=>state['late_'+keyOf(j,s)]&&!state[keyOf(j,s)]);}
+function dayAllDone(jour){const c=checkable(jour);return c.length>0&&c.every(s=>state[keyOf(jour,s)]);}
+
+function getRevisions(){
+  const c={};ALL.forEach(m=>c[m.id]=0);
+  DAYS.forEach(d=>{if(d.off)return;(d.seances||[]).forEach((s,si)=>{const k=d.date+'_'+si;const ok=s.bonus?state['bonus_'+k]==='fait':state[k];if(ok&&s.cm)c[s.mid]=(c[s.mid]||0)+1;});});
+  return c;
+}
+function pagesDoneBy(){
+  const c={};
+  DAYS.forEach(d=>{if(d.off)return;(d.seances||[]).forEach((s,si)=>{if(s.bonus||s.exam||s.rel||!(s.p>0))return;const kk=d.date+'_'+si;if(state[kk])c[s.mid]=(c[s.mid]||0)+s.p;else if(state['late_'+kk]&&s.u)c[s.mid]=(c[s.mid]||0)+(s.p-restPages(s,kk));});});
+  return c;
+}
+function revClass(n){if(n>=5)return'revue-5';if(n===4)return'revue-4';if(n===3)return'revue-3';if(n===2)return'revue-2';if(n===1)return'revue-1';return'';}
+function revLabel(n){return n>0?n+'x':'';}
+function rgba(hex,a){const h=hex.replace('#','');const r=parseInt(h.substr(0,2),16),g=parseInt(h.substr(2,2),16),b=parseInt(h.substr(4,2),16);return `rgba(${r},${g},${b},${a})`;}
+function tint(hex,a){return rgba(hex,a);}
+function darken(hex,f){const h=hex.replace('#','');const c=[0,2,4].map(i=>Math.round(parseInt(h.substr(i,2),16)*(1-f)));return `rgb(${c[0]},${c[1]},${c[2]})`;}
+function todayStr(){const n=new Date();const p=x=>String(x).padStart(2,'0');return n.getFullYear()+'-'+p(n.getMonth()+1)+'-'+p(n.getDate());}
+function fmtDate(ds){return new Date(ds+'T12:00:00').toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});}
+function plural(n,s,p){return n+' '+(n>1?p:s);}
+
+/* ───────── stats globales ───────── */
+function globalStats(){
+  let total=0,done=0,pt=0,pd=0;
+  DAYS.forEach(d=>{
+    if(d.off)return;
+    (d.seances||[]).forEach((s,si)=>{
+      if(s.bonus||s.exam)return;
+      total++;const ck=!!state[d.date+'_'+si];if(ck)done++;
+      if(s.p>0&&!s.rel){pt+=s.p;if(ck)pd+=s.p;else if(state['late_'+d.date+'_'+si]&&s.u)pd+=s.p-restPages(s,d.date+'_'+si);}
+    });
+  });
+  return {total,done,pt,pd,pct:total>0?Math.round(done/total*100):0};
+}
+
+/* ───────── hero ───────── */
+function renderHero(){
+  const g=globalStats();
+  document.getElementById('pct-global').textContent=g.pct+'%';
+  const C=2*Math.PI*52;
+  document.getElementById('ring-fg').setAttribute('stroke-dasharray',(C*g.pct/100).toFixed(1)+' '+C.toFixed(1));
+
+  const now=new Date();
+  const first=new Date('2027-01-04T09:00:00');
+  const days=Math.ceil((first-now)/86400000);
+  const ts=todayStr();
+  // jours d'étude restants (aujourd'hui inclus)
+  let left=0;
+  DAYS.forEach(slot=>{if(slot.date<ts)return;const j=contentAt(slot.date);if(!j.off&&!j.exam&&checkable(j).length)left++;});
+  let line;
+  if(days>0)line=`Premier examen (FPPD) dans <strong>${plural(days,'jour','jours')}</strong>. Il te reste <strong>${g.pt-g.pd} pages</strong> de première lecture à voir.`;
+  else if(ts<='2027-01-08')line='Les partiels sont là. Une épreuve à la fois.';
+  else line='Partiels terminés. Bravo, vraiment.';
+  document.getElementById('hero-line').innerHTML=line;
+
+  document.getElementById('chips').innerHTML=
+   `<div class="chip"><b>${g.pd}<small style="font-size:.8rem;font-weight:600;color:#FFB3D4"> / ${g.pt}</small></b><span>pages lues (1ère lecture)</span></div>`+
+   `<div class="chip"><b>${left}</b><span>${left>1?'jours de révision restants':'jour de révision restant'}</span></div>`+
+   `<div class="chip"><b>${g.done}<small style="font-size:.8rem;font-weight:600;color:#FFB3D4"> / ${g.total}</small></b><span>séances cochées</span></div>`+
+   (lateCount()>0?`<div class="chip" style="border-color:#FFC53D"><b>${lateCount()}</b><span>à finir (reportées)</span></div>`:'');
+
+  renderTodayPanel(ts);
+}
+function renderTodayPanel(ts){
+  const el=document.getElementById('today-panel');
+  const slot=DAYS.find(d=>d.date===ts);
+  let html='';
+  if(!slot){
+    if(ts<DAYS[0].date)html=`<h2>Ça démarre bientôt</h2><p class="tp-empty">Première séance le ${fmtDate(DAYS[0].date)}.</p>`;
+    else html=`<h2>Partiels terminés</h2><p class="tp-empty">Plus rien à réviser. Repose-toi.</p>`;
+    el.innerHTML=html;return;
+  }
+  const jour=contentAt(ts);
+  html=`<h2>Aujourd'hui, ${fmtDate(ts)}</h2>`;
+  if(jour.off){
+    html+=`<p class="sub">${jour.offLabel?jour.offLabel:'Jour OFF'}</p><p class="tp-empty">Pas de révision aujourd'hui.</p>`;
+  } else {
+    const c=checkable(jour);
+    const cr=(CARRY.byTarget[ts]||[]).filter(x=>!state[x.key]);
+    const left=c.filter(s=>!state[keyOf(jour,s)]).length+cr.length;
+    const pgs=c.filter(s=>!state[keyOf(jour,s)]).reduce((a,s)=>a+(s.p||0),0)+cr.reduce((a,x)=>a+(restPages(x.s,x.key)),0);
+    const baseP=mainOf(jour).reduce((x,s)=>x+(s.p||0),0);const carP=(CARRY.byTarget[ts]||[]).reduce((x,y)=>x+restPages(y.s,y.key),0);
+    if(carP>0)html+=`<p class="tp-total">Prévu ${baseP} p. <span>(+${carP} reportées)</span> = <b>${baseP+carP} p. au total</b></p>`;
+    html+=`<p class="sub">${c.length===0?'Jour d\'examen.':(left===0&&c.length>0?'Journée bouclée. Bien joué.':`Encore ${plural(left,'séance','séances')}${pgs>0?' · '+pgs+' pages':''}.`)}</p>`;
+    mainOf(jour).forEach(s=>{
+      const m=getM(s.mid);const col=m?m.color:'#8b6f47';
+      if(s.exam){
+        html+=`<div class="tp-row nocheck" style="--c:${col}"><div class="check-ph">🎓</div><div class="tp-txt"><div class="tp-mom">${s.mom}</div><div class="tp-lab">${s.lab}</div></div></div>`;
+        return;
+      }
+      const k=keyOf(jour,s);const done=!!state[k];const late=!!state['late_'+k];
+      const lb=done?'':(late?`<button class="tp-late" data-edit="${k}">✏️ Préciser ce qui reste</button> <button class="tp-late" data-latekey="${k}" data-val="0">Annuler le report</button>`:`<button class="tp-late" data-latekey="${k}" data-val="1">⏳ Pas eu le temps de finir</button>`);
+      html+=`<div class="tp-row${done?' done':''}" data-key="${k}" data-slot="${ts}" style="--c:${col}" role="button" tabindex="0"><div class="check-box${done?' done':''}" style="--c:${col}"></div><div class="tp-txt"><div class="tp-mom">${s.mom}</div><div class="tp-lab">${s.lab}</div>${s.p>0?`<div class="tp-pg">${s.p} pages${s.est?' (estim.)':''}</div>`:''}${lb}${(late&&editing===k)?editorHtml(s,k):(late&&!done?restHtml(s,k):'')}</div></div>`;
+    });
+    (CARRY.byTarget[ts]||[]).forEach(c=>{
+      const m=getM(c.s.mid);const col=m?m.color:'#8b6f47';const done=!!state[c.key];
+      html+=`<div class="tp-row carry${done?' done':''}" data-key="${c.key}" data-slot="${c.orig}" style="--c:${col}" role="button" tabindex="0"><div class="check-box${done?' done':''}" style="--c:${col}"></div><div class="tp-txt"><div class="tp-mom">⏳ À finir · reporté du ${fmtDate(c.orig)} (${c.s.mom})</div><div class="tp-lab">${c.s.lab}</div>${restPages(c.s,c.key)>0?`<div class="tp-pg">${restPages(c.s,c.key)} pages${c.s.est?' (estim.)':''}</div>`:''}${restHtml(c.s,c.key)}</div></div>`;
+    });
+  }
+  html+=`<button class="tp-go" id="tp-go">Voir ma journée en détail</button>`;
+  el.innerHTML=html;
+  el.querySelectorAll('.tp-row[data-key]').forEach(r=>{
+    const fn=()=>toggle(r.dataset.key,r.dataset.slot,ts);
+    r.addEventListener('click',fn);
+    r.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();fn();}});
+  });
+  el.querySelectorAll('.tp-late[data-latekey]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setLate(b.dataset.latekey,b.dataset.val==='1');}));
+  el.querySelectorAll('.tp-late[data-edit]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();editing=(editing===b.dataset.edit?null:b.dataset.edit);refresh();}));
+  document.getElementById('tp-go').addEventListener('click',()=>goToDay(ts));
+}
+
+/* ───────── mosaïque ───────── */
+function cellSegments(jour){
+  let ses=mainOf(jour).filter(s=>!s.exam);
+  if(!ses.length)ses=(jour.seances||[]).filter(s=>s.exam&&!/🎉/.test(s.lab));
+  const out=[];
+  ses.forEach(s=>{
+    let seg=out.find(o=>o.mid===s.mid);
+    if(!seg){seg={mid:s.mid,list:[]};out.push(seg);}
+    seg.list.push(s);
+  });
+  return out.slice(0,3).map(o=>{
+    const m=getM(o.mid);
+    const done=o.list.every(s=>s.exam?false:!!state[keyOf(jour,s)]);
+    return {col:m?m.color:'#8b6f47',done};
+  });
+}
+let mosAnimated=false;
+function renderMosaic(){
+  const el=document.getElementById('mosaic');el.innerHTML='';
+  el.classList.toggle('anim',!mosAnimated);
+  const ts=todayStr();
+  // lundi de la 1ère semaine
+  const d0=new Date(DAYS[0].date+'T12:00:00');
+  const off=(d0.getDay()+6)%7;
+  let i=0;
+  for(let k=0;k<off;k++){el.insertAdjacentHTML('beforeend','<div class="cell empty"></div>');}
+  DAYS.forEach(slot=>{
+    const j=contentAt(slot.date);
+    const dnum=parseInt(slot.date.slice(8),10);
+    const b=document.createElement('button');
+    b.type='button';b.className='cell';b.style.setProperty('--i',mosAnimated?0:i++);
+    b.setAttribute('aria-label',fmtDate(slot.date));
+    if(slot.date===ts)b.classList.add('today');
+    if(j.off){
+      b.classList.add('off');
+      b.innerHTML=`<span class="num">${dnum}</span><span class="mark">${j.lock?(slot.date.slice(5)==='12-25'?'🎄':'🎆'):'☀️'}</span>`;
+    } else {
+      const segs=cellSegments(j);
+      if(j.exam)b.classList.add('exam');
+      b.innerHTML=`<span class="num">${dnum}</span>`+segs.map(s=>`<div class="seg${s.done?' done':''}" style="--c:${s.col}"></div>`).join('')+(j.exam?'<span class="mark">🎓</span>':(dayAllDone(j)?'<span class="mark">✓</span>':(dayHasLate(j)?'<span class="mark">⏳</span>':'')));
+    }
+    b.addEventListener('click',()=>goToDay(slot.date));
+    el.appendChild(b);
+  });
+  mosAnimated=true;
+}
+function goToDay(date){
+  const c=document.querySelector('.jour-card[data-date="'+date+'"]');
+  if(!c)return;
+  c.scrollIntoView({behavior:'smooth',block:'center'});
+  c.animate([{transform:'scale(1)'},{transform:'scale(1.025)'},{transform:'scale(1)'}],{duration:600,easing:'ease-out'});
+}
+
+/* ───────── nav ───────── */
+function renderNav(){
+  const el=document.getElementById('nav');
+  const ts=todayStr();
+  let h='';
+  if(DAYS.some(d=>d.date===ts))h+=`<button class="pill hot" data-go="today">Aujourd'hui</button>`;
+  SEMAINES.forEach((s,i)=>{h+=`<button class="pill" data-go="${i}">${s.exam?'Partiels':'Semaine '+s.num}</button>`;});
+  el.innerHTML=h;
+  el.querySelectorAll('.pill').forEach(p=>p.addEventListener('click',()=>{
+    const g=p.dataset.go;
+    if(g==='today')goToDay(ts);
+    else document.getElementById('sem-'+g).scrollIntoView({behavior:'smooth',block:'start'});
+  }));
+}
+
+/* ───────── légende ───────── */
+const LEGEND_ORDER=[
+ {ids:[['fppd','9h']],n:'1',tag:'Lundi 4 janvier'},
+ {ids:[['env',''],['pcmi',''],['patrn','']],n:'2',tag:'Oral · lundi 4 ou mardi 5 janvier (après-midi), les 3 ensemble'},
+ {ids:[['fdpe','9h'],['ta','14h']],n:'3',tag:'Jeudi 7 janvier'},
+ {ids:[['fdpvE','9h'],['adj','14h30'],['djrs','16h10']],n:'4',tag:'Vendredi 8 janvier'}];
+function renderLegend(){
+  const revs=getRevisions();const pd=pagesDoneBy();
+  const el=document.getElementById('legend');el.innerHTML='';
+  document.getElementById('legend-total').textContent=LEGEND_TOTAL;
+  LEGEND_ORDER.forEach(g=>{
+    let inner='';
+    g.ids.forEach(x=>{
+      const m=getM(x[0]);if(!m)return;
+      const n=revs[m.id]||0;const done=pd[m.id]||0;
+      const pct=m.pages>0?Math.min(100,Math.round(done/m.pages*100)):0;
+      const tm=x[1]?`<span class="badge-time">${x[1]}</span>`:'';
+      inner+=`<div class="matiere-badge ${revClass(n)}"><div class="top"><span class="badge-dot" style="background:${m.color}"></span><span class="badge-name">${m.label}</span>${tm}<span class="badge-count">${revLabel(n)}</span></div><div class="bar"><i style="--c:${m.color};width:${pct}%"></i></div><span class="badge-pages">${done} / ${m.est?'≈':''}${m.pages} p${m.est?' (estim.)':''}</span></div>`;
+    });
+    el.innerHTML+=`<div class="legend-group"><p class="legend-tag">${g.tag}</p><div class="legend-row">${inner}</div></div>`;
+  });
+}
+
+/* ───────── séances ───────── */
+function flagHtml(cm){
+  if(!cm)return'';
+  const map={lec1:['🏁','Fin lecture 1','lec1'],lec2:['🔄','Fin 2ème lecture','lec2'],lec3:['⭐','Fin 3ème lecture','lec3'],lec4:['🎯','Fin 4ème lecture','lec4']};
+  const v=map[cm];if(!v)return'';
+  return `<span class="finish-flag ${v[2]}">${v[0]} ${v[1]}</span>`;
+}
+function buildSeanceHtml(s,si,dateStr){
+  const key=dateStr+'_'+si;
+  const done=!!state[key];
+  const m=getM(s.mid);
+  const col=m?m.color:'#8b6f47';
+  const tipHtml=s.tip?`<div class="seance-tip">${s.tip}</div>`:'';
+  const estTxt=s.est?' <span class="est-tag">(estim.)</span>':'';
+  const pTag=s.p>0?`${s.p} pages${estTxt}${s.rel?' · relecture rapide':''}`:(s.exam?'':'relecture / révision');
+  if(s.bonus){
+    const bonusState=state['bonus_'+key]||'';
+    return `<div class="seance bonus-seance" data-bonuskey="${key}">
+      <div class="seance-content">
+        <div class="seance-moment">📋 Bonus, si tu as le temps</div>
+        <div class="seance-mat-row"><span class="seance-mat" style="color:${darken(col,.25)}">${s.lab}</span></div>
+        <div class="seance-detail">${s.det}</div>
+        <div class="bonus-buttons">
+          <button class="bonus-btn btn-fait ${bonusState==='fait'?'active':''}" data-bonuskey="${key}" data-val="fait">✅ Fait</button>
+          <button class="bonus-btn btn-nope ${bonusState==='nope'?'active':''}" data-bonuskey="${key}" data-val="nope">⏭ Pas eu le temps</button>
+        </div>
+      </div>
+    </div>`;
+  }
+  const late=!!state['late_'+key];
+  let lateHtml='';
+  if(!s.exam&&!done){
+    lateHtml=late?`<div class="late-row"><span class="late-chip">⏳ À finir, reporté au ${CARRY.targetOf[key]?fmtDate(CARRY.targetOf[key]):'jour suivant'}</span><button class="late-btn" data-edit="${key}">✏️ Préciser</button><button class="late-btn" data-latekey="${key}" data-val="0">Annuler</button></div>${restHtml(s,key)}${editing===key?editorHtml(s,key):''}`
+                 :`<div class="late-row"><button class="late-btn" data-latekey="${key}" data-val="1">⏳ Pas eu le temps de finir</button></div>`;
+  }
+  const lead=s.exam?`<div class="check-ph">🎓</div>`:`<div class="check-box ${done?'done':''}" data-key="${key}" data-slot=""></div>`;
+  return `<div class="seance${s.exam?' nocheck':''}${done?' done':''}" data-key="${s.exam?'':key}" style="--c:${col};--tint:${s.exam?'':tint(col,0.14)}">
+    ${lead}
+    <div class="seance-content">
+      <div class="seance-moment">${s.mom}</div>
+      <div class="seance-mat-row"><span class="seance-mat" style="color:${s.exam?'#7A5B00':darken(col,.28)}">${s.lab}</span>${flagHtml(s.cm)}</div>
+      <div class="seance-detail">${s.det}</div>
+      ${pTag?`<div class="seance-pages-tag">${pTag}</div>`:''}
+      ${tipHtml}
+      ${lateHtml}
+    </div>
+  </div>`;
+}
+function buildCarryHtml(c){
+  const m=getM(c.s.mid);const col=m?m.color:'#8b6f47';const done=!!state[c.key];
+  return `<div class="seance carry${done?' done':''}" data-key="${c.key}" data-orig="${c.orig}" style="--c:${col}"><div class="check-box ${done?'done':''}" data-key="${c.key}"></div><div class="seance-content"><div class="seance-moment">⏳ À finir · reporté du ${fmtDate(c.orig)} (${c.s.mom})</div><div class="seance-mat-row"><span class="seance-mat" style="color:${darken(col,.28)}">${c.s.lab}</span></div>${(restPages(c.s,c.key)>0)?`<div class="seance-pages-tag">${restPages(c.s,c.key)} pages${c.s.est?' <span class="est-tag">(estim.)</span>':''}</div>`:''}${restHtml(c.s,c.key)}</div></div>`;
+}
+
+let pendingSwap=null;
+function slotLocked(i){const d=DAYS[i];return !!d.lock||!!d.exam;}
+function updateBanner(){
+  const b=document.getElementById('swap-banner');
+  if(!pendingSwap){b.style.display='none';return;}
+  b.style.display='block';
+  b.innerHTML=`Choisis le jour de la même semaine à échanger avec le <strong>${fmtDate(pendingSwap)}</strong> <button id="cancel-swap">Annuler</button>`;
+  document.getElementById('cancel-swap').onclick=()=>{pendingSwap=null;refresh();};
+}
+function doSwap(a,b){
+  const ca=slotMap[a]||a,cb=slotMap[b]||b;
+  slotMap[a]=cb;slotMap[b]=ca;
+  if(slotMap[a]===a)delete slotMap[a];
+  if(slotMap[b]===b)delete slotMap[b];
+  saveMap();
+}
+
+function renderPlanning(){
+  const container=document.getElementById('planning-container');
+  container.innerHTML='';
+  const pw=pendingSwap?weekOfSlot(pendingSwap):-1;
+  SEMAINES.forEach((sem,wi)=>{
+    // pastilles de matières + compteur
+    const mids=[];let total=0,done=0;
+    for(let x=sem.slice[0];x<=sem.slice[1];x++){
+      const d=contentAt(DAYS[x].date);if(d.off)continue;
+      (d.seances||[]).forEach((q,si)=>{
+        if(q.bonus)return;
+        if(!q.exam){total++;if(state[d.date+'_'+si])done++;}
+        if(q.mid&&q.mid!=='oral'&&!mids.includes(q.mid))mids.push(q.mid);
+      });
+    }
+    const dots=mids.map(id=>`<i style="background:${getM(id).color}"></i>`).join('');
+    const block=document.createElement('section');
+    block.className='semaine-block';block.id='sem-'+wi;
+    block.innerHTML=`<div class="semaine-header ${sem.exam?'exam-header':''}">
+      <div class="semaine-num">${sem.exam?'🎓':sem.num}</div>
+      <div class="semaine-meta"><div class="semaine-title">${sem.title}</div><div class="semaine-dates">${sem.dates}</div></div>
+      <div class="semaine-side"><div class="semaine-prog"><strong>${done}</strong>/${total} séances</div><div class="dots">${dots}</div></div>
+    </div>`;
+    const grid=document.createElement('div');
+    grid.className='jours-grid';
+    for(let i=sem.slice[0];i<=sem.slice[1];i++){
+      const slot=DAYS[i];
+      const jour=contentAt(slot.date);
+      const card=document.createElement('article');
+      card.dataset.date=slot.date;
+      const dt=new Date(slot.date+'T12:00:00');
+      const wday=dt.toLocaleDateString('fr-FR',{weekday:'long'});
+      const dnum=dt.getDate();
+      const mois=dt.toLocaleDateString('fr-FR',{month:'long'});
+      const canSwap=!slotLocked(i)&&!jour.lock&&!jour.exam;
+      let swapBtn='';
+      if(canSwap&&(!pendingSwap||pw===wi)){
+        const act=pendingSwap===slot.date;
+        swapBtn=`<button class="swap-btn ${act?'active':''}" data-slot="${slot.date}" title="Échanger ce jour avec un autre jour de la semaine" aria-label="Échanger ce jour">⇄</button>`;
+      }
+      const note=jour.note?`<span class="tag day-note">${jour.note}</span>`:'';
+      if(jour.off){
+        card.className='jour-card off';
+        card.innerHTML=`<div class="jour-head"><div class="jour-left"><div class="jour-big">${dnum}</div><div class="jour-txt"><span class="jour-weekday">${wday}</span><span class="jour-datenum">${mois}</span></div></div><div class="jour-head-right">${swapBtn}</div></div><div class="jour-body"><p class="off-label"><b>${jour.lock?(slot.date.slice(5)==='12-25'?'🎄':'🎆'):'☀️'}</b>${jour.offLabel?jour.offLabel.replace(/^[^\s]+\s/,''):'Jour OFF, repos'}</p></div>`;
+      } else {
+        const isExam=!!jour.exam;
+        card.className='jour-card'+(isExam?' exam-day':'');
+        const mainSeances=mainOf(jour);
+        const bonusSeances=(jour.seances||[]).filter(s=>s.bonus);
+        const totalP=mainSeances.reduce((a,s)=>a+(s.p||0),0);
+        const carryP=(CARRY.byTarget[slot.date]||[]).reduce((x,c)=>x+restPages(c.s,c.key),0);
+        const pLabel=totalP>0?(carryP>0?`${totalP} p. <span class="jt-carry">(+${carryP} reportées) = <b>${totalP+carryP} p.</b></span>`:`${totalP} p. ce jour`):(carryP>0?`+${carryP} p. reportées`:'révision');
+        const all=dayAllDone(jour);
+        if(all)card.classList.add('all-done');
+        const mainHtml=mainSeances.map(s=>buildSeanceHtml(s,idxOf(jour,s),jour.date)).join('');
+        const bonusHtml=bonusSeances.map(s=>buildSeanceHtml(s,idxOf(jour,s),jour.date)).join('');
+        const carryHtml=(CARRY.byTarget[slot.date]||[]).map(buildCarryHtml).join('');
+        card.innerHTML=`<div class="jour-head"><div class="jour-left"><div class="jour-big">${dnum}</div><div class="jour-txt"><span class="jour-weekday">${wday}</span><span class="jour-datenum">${mois}</span>${note}${all?'<span class="tag fait">Journée faite</span>':''}</div></div><div class="jour-head-right"><span class="jour-total-pages">${pLabel}</span>${swapBtn}</div></div><div class="jour-body">${mainHtml}${carryHtml}${bonusHtml}</div>`;
+      }
+      if(pendingSwap===slot.date)card.classList.add('swap-src');
+      grid.appendChild(card);
+    }
+    block.appendChild(grid);
+    container.appendChild(block);
+  });
+
+  document.querySelectorAll('.check-box[data-key]').forEach(el=>{
+    const seance=el.parentElement;
+    if(!seance.classList.contains('seance'))return;
+    seance.addEventListener('click',()=>{
+      const here=seance.closest('.jour-card').dataset.date;
+      toggle(el.dataset.key,seance.dataset.orig||here,here);
+    });
+  });
+  document.querySelectorAll('.late-btn[data-latekey]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();setLate(b.dataset.latekey,b.dataset.val==='1');}));
+  document.querySelectorAll('.late-btn[data-edit]').forEach(b=>b.addEventListener('click',e=>{e.stopPropagation();editing=(editing===b.dataset.edit?null:b.dataset.edit);refresh();}));
+  document.querySelectorAll('.bonus-btn').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      const key=e.currentTarget.dataset.bonuskey;
+      const val=e.currentTarget.dataset.val;
+      const current=state['bonus_'+key]||'';
+      state['bonus_'+key]=current===val?'':val;
+      save();
+      refresh();
+    });
+  });
+  document.querySelectorAll('.swap-btn').forEach(btn=>{
+    btn.addEventListener('click',e=>{
+      e.stopPropagation();
+      const slot=e.currentTarget.dataset.slot;
+      if(!pendingSwap){pendingSwap=slot;}
+      else if(pendingSwap===slot){pendingSwap=null;}
+      else{doSwap(pendingSwap,slot);pendingSwap=null;}
+      refresh();
+    });
+  });
+  updateBanner();
+}
+
+/* ───────── actions ───────── */
+function toggle(key,slotDate,burstDate){
+  const jour=contentAt(slotDate)||CONTENT[key.split('_')[0]];
+  const was=jour?dayAllDone(jour):false;
+  state[key]=!state[key];save();
+  const now=jour?dayAllDone(jour):false;
+  refresh();
+  if(!was&&now){const c=document.querySelector('.jour-card[data-date="'+(burstDate||slotDate)+'"]');if(c)burst(c);}
+}
+function burst(el){
+  if(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches)return;
+  const r=el.getBoundingClientRect();
+  const cols=['#9B45FF','#14C95A','#FF6A00','#FFC53D','#1E7CFF','#FF2E7E','#00B8AA'];
+  const cx=r.left+r.width/2,cy=Math.max(80,Math.min(window.innerHeight-80,r.top+Math.min(r.height,300)/2));
+  for(let i=0;i<34;i++){
+    const s=document.createElement('span');s.className='confetti';
+    s.style.left=cx+'px';s.style.top=cy+'px';
+    s.style.background=cols[i%cols.length];
+    const a=Math.random()*Math.PI*2,d=70+Math.random()*150;
+    s.style.setProperty('--dx',Math.cos(a)*d+'px');
+    s.style.setProperty('--dy',(Math.sin(a)*d+90)+'px');
+    s.style.setProperty('--rot',(Math.random()*720-360)+'deg');
+    document.body.appendChild(s);
+    setTimeout(()=>s.remove(),1400);
+  }
+}
+function highlightToday(){
+  const card=document.querySelector('.jour-card[data-date="'+todayStr()+'"]');
+  if(!card)return;
+  card.classList.add('today');
+  const t=card.querySelector('.jour-txt');
+  if(t&&!t.querySelector('.today-tag'))t.insertAdjacentHTML('beforeend','<span class="tag today-tag">'+"Aujourd'hui"+'</span>');
+}
+function refresh(){
+  const y=window.scrollY;
+  computeCarry();renderHero();renderMosaic();renderLegend();renderPlanning();renderNav();highlightToday();
+  bindEditors();
+  window.scrollTo(0,y);
+}
+(function init(){
+  const rs=document.getElementById('reset-swaps');
+  if(rs)rs.addEventListener('click',()=>{
+    if(Object.keys(slotMap).length===0)return;
+    slotMap={};saveMap();pendingSwap=null;refresh();
+  });
+  refresh();
+})();
+</script>
+</body>
+</html>
